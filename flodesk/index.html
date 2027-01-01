@@ -19,6 +19,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 button,input,summary{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mad);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--vat)}.look :focus-visible{outline-color:var(--ink);outline-offset:1px}.vat :focus-visible,.sky :focus-visible{outline-color:var(--ink)}.plan>div:nth-child(3) :focus-visible,.clash blockquote:first-child :focus-visible{outline-color:#fff}
 .band{padding:clamp(64px,8vw,124px) max(5vw,20px)}
 .in{max-width:1240px;margin:auto}
 .src{font-size:14px;line-height:1.45;color:var(--soft)}
@@ -31,7 +32,8 @@ button{cursor:pointer}
 .top a{white-space:nowrap}
 .scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,3.4vw,60px);align-items:stretch}
 .left{display:flex;flex-direction:column;justify-content:center;gap:20px}
-.left>p{max-width:44ch}
+.left>p{max-width:46ch}
+.left>.lab{align-self:start;font-size:14px;font-weight:600;line-height:1.3;color:var(--deep);background:#e6eefb;border-radius:99px;padding:6px 13px}
 .seg{display:inline-flex;align-self:start;border:1.5px solid var(--dye);border-radius:999px;padding:3px;background:#fff}
 .seg button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 16px;font-size:15px;font-weight:550;color:var(--dye);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--dye);color:#fff}
@@ -47,8 +49,9 @@ button{cursor:pointer}
 .look{border:1.5px solid var(--dye);border-radius:18px;overflow:hidden;animation:drop .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 .look header{background:var(--dye);color:#fff;padding:11px 16px;font-weight:600;font-size:15px}
-.look label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:0 16px;min-height:36px;border-top:1px solid #e4e6f1;font-size:15px;cursor:pointer}
-.look label:first-of-type{border-top:0}
+.look label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:0 16px;min-height:34px;border-top:1px solid #e4e6f1;font-size:15px;cursor:pointer}
+.look .grp{font-size:13.5px;font-weight:600;line-height:1.3;padding:8px 16px 6px;background:#eef1fa;color:var(--ink);border-top:1px solid #d5daee}.look .grp.flagged{background:#fff3cc}
+.look header:focus{outline:0}
 .look i{font-style:normal;font-size:14px;color:var(--soft);text-align:right}
 .look input{accent-color:var(--dye);width:18px;height:18px;margin:0}
 .look .old{background:#f4f6d3}
@@ -71,9 +74,10 @@ button{cursor:pointer}
 .sq.old .tag s{color:var(--mad);box-shadow:inset 0 -2px var(--mad)}
 .sq.old .tag em{color:var(--mad)}
 .sq.on .tag s{color:var(--dye)}
+.sq.flag .tag{box-shadow:inset 4px 0 0 #b98a00,0 6px 18px #14183a1f}
 
 /* phones */
-.sky{background:var(--sky)}
+.sky{background:var(--sky)}.sky .src{color:var(--ink)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,96px);align-items:center}
 .tap{display:flex;justify-content:center;gap:clamp(12px,2.4vw,34px);position:relative}
 .ph{width:min(300px,48%);background:#fff;border-radius:34px;border:8px solid var(--ink);overflow:hidden;height:590px;display:flex;flex-direction:column;box-shadow:0 26px 50px -22px #14183a88}
@@ -108,6 +112,9 @@ button{cursor:pointer}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,64px);border-top:1px solid #fff6}
 .rules>div{padding:22px 26px 6px 0}.rules>div+div{border-left:1px solid #fff3;padding-left:26px}
 .rules h3{font:500 29px/1.1 "Libre Caslon Condensed",Georgia,serif;margin-bottom:10px}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(30px,4vw,54px);border-top:2px solid var(--ink)}
+.pf>div{padding:20px 28px 4px 0;display:flex;flex-direction:column;gap:12px}.pf>div+div{border-left:1px solid var(--line);padding-left:28px}
+.pf h3{font:500 27px/1.1 "Libre Caslon Condensed",Georgia,serif}.pf a{font-weight:600;color:var(--dye)}.pf p:last-child{margin-top:auto}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
 
 /* price chart */
@@ -121,6 +128,7 @@ button{cursor:pointer}
 
 /* money */
 .vat{background:var(--vat)}
+.kick{font-weight:600;margin-bottom:12px}.vat h2+p,.vat .two>p{max-width:60ch}
 .model{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:clamp(30px,4vw,54px)}
 .vat .seg,.vat .seg button[aria-pressed=true]{border-color:var(--ink)}.vat .seg{background:none;flex-wrap:wrap;border-radius:26px}
 .vat .seg button{color:var(--ink)}.vat .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -190,40 +198,42 @@ details[open] summary::after{transform:rotate(225deg)}
  .res{gap:14px}
  #sens li{flex-direction:column;gap:2px}.sum b{white-space:normal}#hand b{max-width:42%;text-align:right}
  .rules>div+div{border-left:0;padding-left:0;border-top:1px solid #fff3}.rules>div{padding-right:0;padding-bottom:20px}
+ .pf{grid-template-columns:minmax(0,1fr)}.pf>div{padding-right:0;padding-bottom:20px}.pf>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
  .big3{grid-template-columns:1fr}
  .bars .r{grid-template-columns:86px minmax(0,1fr);gap:10px}
  .refs{grid-template-columns:minmax(0,1fr);gap:0}.refs dd{border:0;padding:6px 0 18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-</style></head><body>
+</style></head><body><main>
 
 <section class="hero">
  <div class="top"><span>For Rebecca Shostak, Flodesk</span><a href="https://salmanasif.me">Salman Asif · salmanasif.me</a></div>
  <div class="scene">
   <div class="left">
-   <h1>One price, published in eight places. Saving it changes two.</h1>
-   <p class="lead">Mira runs a sample studio that teaches indigo dyeing. Raise the price of her weekend. The squares that turn deep blue have taken it.</p>
-   <div class="seg" id="mode"><button data-m="0" aria-pressed="true">As documented today</button><button data-m="1" aria-pressed="false">With a look first</button></div>
+   <p class="lab">A fictional shop, in an independent concept</p>
+   <h1>Change the Checkout price, and a price typed in an email stays behind.</h1>
+   <p class="lead">One price can appear in several places. Mira’s dye studio is a made-up example with eight. Raise the price of her weekend and see which squares turn deep blue.</p>
+   <div class="seg" id="mode" role="group" aria-label="How a save behaves"><button data-m="0" aria-pressed="true">Example today</button><button data-m="1" aria-pressed="false">With a look first</button></div>
    <div class="act" id="act"><div class="step"><button id="dn" aria-label="Lower the new price">−</button><output id="np" aria-live="polite">$220</output><button id="up" aria-label="Raise the new price">+</button></div><button class="go" id="save">Save the new price</button></div>
-   <div class="look" id="look" hidden></div>
+   <div class="look" id="look" role="group" aria-labelledby="lookh" hidden></div>
    <p class="say" id="say" aria-live="polite">Every place says $180 now.</p>
   </div>
-  <div class="quilt" id="quilt"></div>
+  <div class="quilt" id="quilt" role="group" aria-label="The eight places Mira’s price appears"></div>
  </div>
- <div class="foot"><span>An independent concept by Salman Asif. Not affiliated with or endorsed by Flodesk. Mira’s studio and its numbers are sample data.</span><span>“As documented” is my reading of your help center on December 31, 2026.</span></div>
+ <div class="foot"><span>An independent concept by Salman Asif. Not affiliated with or endorsed by Flodesk. Mira’s studio and its numbers are sample data.</span><span>“Example today” applies my reading of your help center on December 31, 2026 to her eight places.</span></div>
 </section>
 
 <section class="band sky"><div class="in pair">
  <div class="stack">
-  <h2 id="ph2">A new subscriber sees both prices one tap apart</h2>
-  <p>Mira’s welcome email sells the weekend while she’s asleep. She typed the price into it by hand, because that’s how a price gets into a Flodesk email. The button beside it goes to a checkout that updated the second she saved.</p>
+  <h2 id="ph2" aria-live="polite">A new subscriber sees both prices one tap apart</h2>
+  <p>In this example, Mira’s welcome email sells the weekend while she’s asleep. She typed the price into it by hand, because that’s how a price gets into a Flodesk email. The button beside it goes to a checkout that updated the second she saved.</p>
   <p>The person who loses out is the subscriber most ready to pay. Mira finds out from an awkward reply, if she finds out at all.</p>
-  <p>Saved blocks spread it. A favorite keeps its connection to the checkout, so each reuse sends a working button beside a price that may be old. Favorites for Checkout blocks are in development on your public roadmap, so what a saved copy should follow is a live question for you now.</p>
+  <p>A saved email or block can spread it. It keeps its Checkout link, so each reuse sends a working button beside a typed price that may be old. Saving Checkout blocks themselves as favorites is a separate item, in development on your roadmap. What a saved copy should follow is worth settling before that ships.</p>
   <p class="src"><a href="https://help.flodesk.com/en/articles/5280961">Connecting Checkout to emails</a>, updated Dec 16, 2026. <a href="https://updates.flodesk.com/roadmap">Flodesk roadmap</a>, read Jan 1, 2027.</p>
-  <div class="seg" id="mode2"><button data-m="0" aria-pressed="true">As documented today</button><button data-m="1" aria-pressed="false">With a look first</button></div>
+  <div class="seg" id="mode2" role="group" aria-label="How a save behaves"><button data-m="0" aria-pressed="true">Example today</button><button data-m="1" aria-pressed="false">With a look first</button></div>
  </div>
- <div class="tap">
-  <div class="ph"><div class="bar"><span>7:42</span><span class="xs">Welcome email</span></div><canvas data-pat="0" width="300" height="200"></canvas><div class="bd"><h4>Two days, one vat, your own cloth</h4><p class="xs">You bring something white. You go home with something blue.</p><div class="amt" id="pe">$180</div><p>Cloth, dye and lunch included</p><div class="cta">Book a place</div></div></div>
+ <div class="tap" role="group" aria-label="Example phones: the welcome email, then the checkout it opens">
+  <div class="ph"><div class="bar"><span>7:42</span><span class="xs">Welcome email</span></div><canvas aria-hidden="true" data-pat="0" width="300" height="200"></canvas><div class="bd"><h4>Two days, one vat, your own cloth</h4><p class="xs">You bring something white. You go home with something blue.</p><div class="amt" id="pe">$180</div><p>Cloth, dye and lunch included</p><div class="cta">Book a place</div></div></div>
   <div class="ph"><div class="bar"><span>7:43</span><span class="xs">Checkout</span></div><div class="bd"><h4>Weekend workshop</h4><p>Halden Dye House</p><div class="amt" id="pc">$220</div><div class="row"><span>Places</span><b>1</b></div><div class="row"><span>Total</span><b id="pt">$220</b></div><div class="fld">Email address</div><div class="fld">Card number</div><div class="cta" id="pay">Pay $220</div></div></div>
  </div>
 </div></section>
@@ -247,13 +257,22 @@ details[open] summary::after{transform:rotate(225deg)}
   </div>
  </div>
  <div class="rules">
-  <div><h3>A price, date, name or link carries</h3><p>These are facts with one right answer. The product owns them, and every live place shows the product’s version. A price inside her own sentence is offered too: the number changes and the sentence doesn’t.</p></div>
+  <div><h3>A linked price, date or name carries</h3><p>When she inserts a fact from the product, the product owns it and every live place shows the same version. A price she typed is only flagged. It could be out of date, or it could be a member rate, a discount or another currency, so she reviews each one.</p></div>
   <div><h3>A headline or description stays</h3><p>She wrote it for that page. Your description lock already works this way, on purpose, and I’d keep it. What’s missing is a mark on the page that says it has come loose from the catalog.</p></div>
   <div><h3>A sent email is a promise</h3><p>It can’t be edited, but the people holding it can still click. Before the price moves, Mira should be asked whether to honor $180 for them, and until when. A discount that works only through that email’s link could do it.</p></div>
  </div>
  <div class="why">
-  <div class="stack"><h3>You may have built the hard part</h3><p>When an owner unpublishes a checkout that a scheduled or workflow email uses, your help page says “you’ll see an alert before the change takes effect”. So something in Flodesk already knows which emails point at which checkout. Today it speaks up when she takes a checkout away. I’d have it speak up when she changes the price.</p><p>An engineer would have to confirm how far that link reaches.</p><h3 style="margin-top:34px">How it knows that $180 means this workshop</h3><p>In new emails, she’d insert the price from the product, the way she links a button now. In old ones, Flodesk can only look for the old price in emails that link to that checkout. It’ll sometimes be wrong, so it asks her and never changes a typed price by itself.</p></div>
-  <div class="stack"><h3>The case for leaving it alone</h3><p>Saving a product is instant now, and a screen in the way would make a quick edit slower. Many owners sell one thing in one place and would never need it. So the look should appear only when a save would leave a live place behind, and stay out of the way the rest of the time.</p><p>I’ve had to settle this before, in the design of a connected vitals-capture platform that has launched. The clinic’s record system owns the patient record, and our product may only write to it.</p></div>
+  <div class="stack"><h3>You may have built the hard part</h3><p>When an owner unpublishes a checkout that a scheduled or workflow email uses, your help page says “you’ll see an alert before the change takes effect”. So something in Flodesk already knows which emails point at which checkout. Today it speaks up when she takes a checkout away. I’d have it speak up when she changes the price.</p><p>An engineer would have to confirm how far that link reaches.</p><h3 style="margin-top:34px">How it knows that $180 means this workshop</h3><p>In new emails, she’d insert the price from the product, the way she links a button now. In old ones, Flodesk can only look for the old price in emails that link to that checkout. It’ll sometimes be wrong, so a typed price is flagged, left alone, and changed only when she ticks it.</p></div>
+  <div class="stack"><h3>The case for leaving it alone</h3><p>Saving a product is instant now, and a screen in the way would make a quick edit slower. Many owners sell one thing in one place and would never need it. So the look should appear only when a save would leave a live place behind, and stay out of the way the rest of the time.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2 style="max-width:22ch">I’ve settled who owns a fact before, in products that launched</h2>
+ <div class="pf">
+  <div><h3>Who owns the record</h3><p>I led product direction for a connected health kiosk platform that has launched and is FDA cleared. I also designed its EHR integration architecture. In it, the clinic’s system owns the patient record, and anything our product writes there passes an explicit gate first.</p><p><a href="https://salmanasif.me/work/architecting-ehr-integration-for-health-capture/">Case study: the integration design</a></p></div>
+  <div><h3>Making it faster without a wrong reading</h3><p>I changed the kiosk’s flow so it collects readings in the background. In testing before release, sessions took 20 to 25 seconds against an expected 60 to 90. Session analytics track who finishes and who leaves.</p><p><a href="https://salmanasif.me/work/connected-health-capture-kiosk-platform/">Case study: the kiosk platform</a></p></div>
+  <div><h3>From first release to first customers</h3><p>I led product and delivery for a 340B claims and rebate platform built from scratch. I cut the first release to one complete rebate. It launched and won its first customers in both segments we aimed at.</p><p><a href="https://salmanasif.me/work/building-a-340b-claims-and-rebate-platform/">Case study: the rebate platform</a></p></div>
  </div>
 </div></section>
 
@@ -269,37 +288,37 @@ details[open] summary::after{transform:rotate(225deg)}
 </div></section>
 
 <section class="band vat"><div class="in">
- <div class="two"><h2>The decision: spend about $126,000, or stop at day 30 having spent $28,000</h2>
- <p>The $126,000 is the team’s time. With a product manager, support and launch it’s $193,000. On the price problem alone I expect a small return. The slider holds the number I can’t see from outside, which is how many members a month stay, or start selling, because their prices are right everywhere. I’ve set it at 24, and that’s a guess.</p></div>
+ <div class="two"><div><p class="kick">A scenario with example inputs</p><h2>Would it be worth about $126,000, or a stop at day 30 for $28,000?</h2></div>
+ <p>Every cost and member number here is an assumption to replace with yours. The $126,000 is the team’s time, and a product manager, support and launch bring it to $193,000. The slider assumes how many members a month would stay, or start selling, because their prices are right. It starts at 24 so the sum has something to run on. Day 30 exists to test it.</p></div>
  <div class="model">
-  <div><svg id="chart" role="img" aria-label="Running total over 24 months"></svg>
+  <div><svg id="chart" role="img" aria-label="Scenario chart: running total over 24 months. The two totals are written below it."></svg>
    <div class="res"><div><span class="num" id="r1"></span><p id="r1t"></p></div><div><span class="num" id="r2"></span><p id="r2t"></p></div></div></div>
   <div class="ctl">
-   <div><div class="lab">How far should it reach?</div><div class="seg" id="scope"><button data-s="price">Price</button><button data-s="facts" aria-pressed="true">Price, dates, links</button><button data-s="all">Every block</button></div><p id="scopeT" style="font-size:15px;margin-top:10px"></p></div>
-   <div><label class="lab" for="n"><span>Members a month who stay or upgrade</span><output id="nO"></output></label><input type="range" id="n" min="0" max="60" step="1" value="24"><p id="nT" style="font-size:15px"></p></div>
-   <div><div class="lab">How does it go?</div><div class="seg" id="scen"><button data-k="bad">Badly</button><button data-k="base" aria-pressed="true">As I expect</button><button data-k="good">Well</button></div></div>
+   <div><div class="lab">How far should it reach?</div><div class="seg" id="scope" role="group" aria-label="How far should it reach?"><button data-s="price">Price</button><button data-s="facts" aria-pressed="true">Price, dates, links</button><button data-s="all">Every block</button></div><p id="scopeT" style="font-size:15px;margin-top:10px"></p></div>
+   <div><label class="lab" for="n"><span>Assumed members a month who stay or upgrade</span><output id="nO"></output></label><input type="range" id="n" min="0" max="60" step="1" value="24"><p id="nT" style="font-size:15px"></p></div>
+   <div><div class="lab">How does it go?</div><div class="seg" id="scen" role="group" aria-label="How does it go?"><button data-k="bad">Badly</button><button data-k="base" aria-pressed="true">As I expect</button><button data-k="good">Well</button></div></div>
   </div>
  </div>
  <div style="margin-top:36px">
   <details><summary>Rebuild the sum by hand</summary><div class="dt"><ul class="sum" id="hand"></ul></div></details>
-  <details><summary>Change the other inputs</summary><div class="dt"><div class="inputs" id="inputs"></div><p style="margin-top:16px;font-size:15px">Plan prices are yours. Everything else here is my estimate.</p></div></details>
+  <details><summary>Change the other inputs</summary><div class="dt"><div class="inputs" id="inputs"></div><p style="margin-top:16px;font-size:15px">Plan prices are yours. Everything else here is an example input.</p></div></details>
   <details><summary>What changes the answer most</summary><div class="dt"><ul class="sum" id="sens"></ul></div></details>
   <details><summary>What doing nothing costs</summary><div class="dt" style="max-width:70ch"><p id="noth"></p><p style="margin-top:14px">There’s a second cost I can’t price. Once people have published on a new product under one rule, changing the rule changes pages that are already live, and each owner has to be asked. The rule is cheapest to set before launch.</p></div></details>
  </div>
 </div></section>
 
 <section class="band"><div class="in">
- <div class="two"><h2>Three months, and you can stop after the first</h2><p>Dates assume a start on Monday, February 1, 2027. The thresholds are my opening positions, and I’d settle them with your Head of Product in week one, before anyone sees a result.</p></div>
+ <div class="two"><h2>Three months I’d propose, with a stop after the first</h2><p>Dates assume a start on Monday, February 1, 2027. The costs are the example inputs above. Each gate is a proposal to settle with your Head of Product in week one, before anyone sees a result.</p></div>
  <div class="plan">
-  <div><div><span class="num">March 3</span><small>Day 30, $28,000 spent</small></div><h3>Count the wrong prices</h3><p>Find every live email that links to a checkout and quotes a price that checkout no longer charges. No new screens. I’d also call twenty owners who changed a price this winter.</p><p>You’d hold the count by plan, and the most-read emails with a wrong price in them.</p><p class="gate"><b>Stop</b> if fewer than 3 in 100 of those emails are wrong. Then it’s a help page fix.</p></div>
-  <div><div><span class="num">April 2</span><small>Day 60, $77,000 spent</small></div><h3>Put the look in front of owners</h3><p>Prototype it in the real product editor with a designer and an engineer. Twelve owners change a real price while we watch, on a phone as well as a laptop.</p><p>You’d hold a working screen and twelve recordings.</p><p class="gate"><b>It’s ready to ship</b> when 10 of the 12 can say which places didn’t change, without opening a help page.</p></div>
-  <div><div><span class="num">May 2</span><small>Day 90, $126,000 spent</small></div><h3>Release to half, compare with the rest</h3><p>Owners with the look against owners without it: wrong prices left live after a change, how many turn the look off, and who moves to Everything. That last one takes longer than a month to show, so it wouldn’t decide this gate.</p><p>You’d hold the comparison and the written rule for the next product.</p><p class="gate"><b>Scale</b> if wrong prices halve and under 1 in 10 turn it off. <b>Fix</b> once if they fall by at least a quarter. <b>Stop</b> below that.</p></div>
+  <div><div><span class="num">March 3</span><small>Day 30, $28,000 spent</small></div><h3>Count the wrong prices</h3><p>Find every live email that links to a checkout and quotes a price that checkout no longer charges. No new screens. I’d also call twenty owners who changed a price this winter.</p><p>You’d hold the count by plan, and the most-read emails with a wrong price in them.</p><p class="gate"><b>Proposed gate.</b> Take every live email that links to a checkout and quotes a price. Stop if fewer than 3 in 100 of them quote a price its owner says is a mistake. Offers and discounts don’t count. Then it’s a help page fix.</p></div>
+  <div><div><span class="num">April 2</span><small>Day 60, $77,000 spent</small></div><h3>Put the look in front of owners</h3><p>Prototype it in the real product editor with a designer and an engineer. Twelve owners change a real price while we watch, on a phone as well as a laptop.</p><p>You’d hold a working screen and twelve recordings.</p><p class="gate"><b>Proposed gate.</b> It’s ready for a release when 10 of the 12 can say which places didn’t change, without opening a help page.</p></div>
+  <div><div><span class="num">May 2</span><small>Day 90, $126,000 spent</small></div><h3>With your go-ahead, release to half and compare</h3><p>Owners with the look against owners without it: mistaken prices still live a week after a change, per 100 price changes, how many turn the look off, and who moves to Everything. That last one takes longer than a month to show, so it wouldn’t decide this gate.</p><p>You’d hold the comparison and the written rule for the next product.</p><p class="gate"><b>Proposed gate.</b> <b>Scale</b> if that rate halves and under 1 in 10 turn it off. <b>Fix</b> once if it falls by at least a quarter. <b>Stop</b> below that.</p></div>
  </div>
 </div></section>
 
-<section class="close band"><canvas data-pat="7" width="900" height="560"></canvas><div class="in" style="width:100%"><div class="card"><h2>What this means for Flodesk</h2><p>Each new thing people can publish with you is one more place for an old price to hide. Settle the rule first, and each new place becomes a reason to stay on Everything.</p><p>I’d start with the question your own data can answer this week. How many live emails quote a price their checkout no longer charges?</p><p><a href="https://salmanasif.me">Salman Asif · salmanasif.me</a></p></div></div></section>
+<section class="close band"><canvas aria-hidden="true" data-pat="7" width="900" height="560"></canvas><div class="in" style="width:100%"><div class="card"><h2>What this means for Flodesk</h2><p>Each new thing people can publish with you is one more place for an old price to hide. Settle the rule first, and each new place can become a reason to stay on Everything.</p><p>I’d start with the question your own data can answer this week. How many live emails quote a price their checkout no longer charges?</p><p><a href="https://salmanasif.me">Salman Asif · salmanasif.me</a></p></div></div></section>
 
-<section class="band"><div class="in"><h2>What I read, what I guessed and what I couldn’t find</h2>
+<section class="band"><div class="in"><h2>What I read, what I assumed and what I couldn’t find</h2>
 <dl class="refs">
 <dt>Read</dt><dd><ul>
 <li>A product’s name or price “updates wherever that product is used”, as soon as she saves. <a href="https://help.flodesk.com/en/articles/13498817">Managing a product</a>, Nov 11, 2026</li>
@@ -310,14 +329,16 @@ details[open] summary::after{transform:rotate(225deg)}
 <li>More than 100,000 small businesses use Flodesk. <a href="https://www.prnewswire.com/news-releases/flodesk-announces-record-growth-as-it-shapes-the-future-of-how-small-businesses-connect-with-their-audiences-302668227.html">Press release</a>, Jan 22, 2026</li>
 <li>Klaviyo updates every linked copy, live flows included, and asks the user to review what’s affected first. <a href="https://help.klaviyo.com/hc/en-us/articles/115005413888">Universal content</a>, read Dec 31, 2026. Kit’s snippets update everywhere except in emails already sent. <a href="https://help.kit.com/en/articles/3812712-creating-and-using-content-snippets-in-your-kit-emails">Snippets</a>, read Dec 31, 2026</li>
 </ul></dd>
-<dt>Guessed</dt><dd>How many members would stay or upgrade, the cost of a team week, your margin, how fast members leave, and how much a wider or narrower reach would change the result. That a link in bio holds a price typed by hand is also my reading, because the help page doesn’t say.</dd>
+<dt>Assumed</dt><dd>How many members would stay or upgrade, the cost of a team week, your margin, how fast members leave, and how much a wider or narrower reach would change the result. Mira’s eight places are an example I built, not a count of what every save does. That a link in bio holds a price typed by hand is my reading, because the help page doesn’t say.</dd>
 <dt>Couldn’t find</dt><dd>How many members sell through Checkout, how often they change a price, how many live emails quote one, or whether anyone has left over it. I found no public request for this on your roadmap page either, so day 30 is there to test whether it matters.</dd>
 <dt>Left out</dt><dd>Copying Klaviyo’s shared blocks. It’s the last option in the model, and on my numbers it loses money because it takes too long to arrive. I also left out onboarding and first publish, which I’d expect you to know better than any outsider.</dd>
 </dl></div></section>
 
+</main>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],usd=n=>(n<0?'−\u2060$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
-const OLD=180;let price=220,mode=0,saved=false,keep={},honour=true;
+const OLD=180,LINKED=['a','b'];let price=220,mode=0,saved=false,keep={},honour=true;
+const takes=id=>LINKED.includes(id)?keep[id]!==false:keep[id]===true;
 
 /* cloth: each square has its own resist pattern, worked out per pixel */
 const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
@@ -345,35 +366,36 @@ const raw=(cv,k)=>paint(cv,k,1);
 const P=[
  {id:'a',b:'Product',q:p=>`Weekend workshop, <s>$${p}</s>`,new:'Changed on save',fix:'The product owns the price'},
  {id:'b',b:'Sales page, price',q:p=>`<s>$${p}</s> a person`,new:'Changed on save',fix:'Follows the product'},
- {id:'c',b:'Sales page, her words',q:p=>`<s>$${p}</s> covers cloth, dye and lunch`,old:'Locked to this page since she edited it',fix:'New number, same sentence'},
- {id:'d',b:'Welcome email',q:p=>`Join a weekend for <s>$${p}</s>`,old:'Live until she pauses it to edit',fix:'Next reader gets the new price'},
- {id:'e',b:'Email for January 7',q:p=>`Two places left at <s>$${p}</s>`,old:'Goes out with the old price',fix:'Goes out right'},
- {id:'f',b:'Link in bio',q:p=>`Book, <s>$${p}</s>`,old:'Typed by hand',fix:'Follows the product'},
- {id:'g',b:'Saved block',q:p=>`Book now for <s>$${p}</s>`,old:'Copies it into the next email',fix:'Next copy is right'},
+ {id:'c',b:'Sales page, her words',q:p=>`<s>$${p}</s> covers cloth, dye and lunch`,old:'Locked to this page since she edited it',fix:'Reviewed. New number, same sentence'},
+ {id:'d',b:'Welcome email',q:p=>`Join a weekend for <s>$${p}</s>`,old:'Live until she pauses it to edit',fix:'Reviewed, next reader gets it'},
+ {id:'e',b:'Email for January 7',q:p=>`Two places left at <s>$${p}</s>`,old:'Goes out with the old price',fix:'Reviewed before it goes out'},
+ {id:'f',b:'Link in bio',q:p=>`Book, <s>$${p}</s>`,old:'Typed by hand',fix:'Reviewed and changed'},
+ {id:'g',b:'Saved block',q:p=>`Book now for <s>$${p}</s>`,old:'Copies it into the next email',fix:'Reviewed, next copy is right'},
  {id:'h',b:'Newsletter sent December 3',q:p=>`New dates, same <s>$${p}</s>`,old:'Can’t be edited',fix:''}];
-$('#quilt').innerHTML=P.map(o=>`<div class="sq" id="q-${o.id}" style="grid-area:${o.id}"><canvas class="cl"></canvas><div class="dye"><canvas></canvas></div><div class="tag"><b></b><q></q><em></em></div></div>`).join('');
+$('#quilt').innerHTML=P.map(o=>`<div class="sq" id="q-${o.id}" style="grid-area:${o.id}"><canvas class="cl" aria-hidden="true"></canvas><div class="dye"><canvas aria-hidden="true"></canvas></div><div class="tag"><b></b><q></q><em></em></div></div>`).join('');
 const phone=()=>innerWidth<=640;
 const cloth=()=>P.forEach((o,i)=>{const s=$('#q-'+o.id),w=Math.round(s.clientWidth*.9),h=Math.round(s.clientHeight*.9);if(!w)return;s.querySelectorAll('canvas').forEach((c,j)=>{c.width=w;c.height=h;(j?paint:raw)(c,i)})});
 const draw=()=>{P.forEach((o,i)=>{const s=$('#q-'+o.id),sent=o.id=='h';
-  const took=saved&&!sent&&(mode?keep[o.id]!==false:i<2),chosen=saved&&mode&&!sent&&!took;
+  const took=saved&&!sent&&(mode?takes(o.id):i<2),chosen=saved&&mode&&!sent&&!took;
   const ok=saved&&sent&&mode&&honour,stale=saved&&!took&&!chosen&&!ok;
-  s.classList.toggle('on',took);s.classList.toggle('old',stale);
+  s.classList.toggle('on',took);s.classList.toggle('old',stale);s.classList.toggle('flag',!!chosen);
   const v=took?price:OLD;s.querySelector('q').innerHTML=o.q(v);
   s.querySelector('b').innerHTML=phone()?`<span>${o.b.replace('Newsletter sent','Sent').replace('Sales page, price','Sales page').replace('Sales page, her words','Her own words').replace('Email for January 7','Email, Jan 7').replace('December','Dec')}</span><s style="text-decoration:none">$${v}</s>`:o.b;
-  s.querySelector('em').textContent=!saved?'':took?(mode?o.fix:o.new):chosen?'Kept, because she chose to':ok?`$${OLD} honored until January 10`:o.old;});
- const e=saved&&mode&&keep.d!==false?price:OLD,c=saved||1?price:OLD;
- $('#pe').textContent=mode?'$'+(keep.d===false?OLD:price):'$'+OLD;$('#pe').classList.toggle('bad',!mode&&price!=OLD);
+  s.querySelector('em').textContent=!saved?'':took?(mode?o.fix:o.new):chosen?(LINKED.includes(o.id)?'Kept, because she chose to':'Typed by hand. Left alone, flagged for her'):ok?`$${OLD} honored until January 10`:o.old;});
+ const ok2=mode&&(!saved||takes('d'));
+ $('#pe').textContent='$'+(ok2?price:OLD);$('#pe').classList.toggle('bad',!ok2&&price!=OLD);
  $('#pc').textContent=$('#pt').textContent='$'+price;$('#pay').textContent='Pay $'+price;
- $('#ph2').textContent=mode?'With a look first, the email and the checkout agree':'A new subscriber sees both prices one tap apart';
+ const hd=!mode?'A new subscriber sees both prices one tap apart':ok2?'Once Mira has reviewed the email, it agrees with the checkout':'The email is flagged, so Mira sees it before a subscriber does';if($('#ph2').textContent!==hd)$('#ph2').textContent=hd;
  $('#np').textContent='$'+price;
  $('#save').textContent=saved?'Start again':mode?'Save':'Save the new price';$('#save').classList.toggle('quiet',saved);$('#save').disabled=!saved&&price==OLD;$('#save').style.opacity=$('#save').disabled?.45:1;
  $$('#mode button,#mode2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
- const n=P.filter(o=>o.id!='h'&&keep[o.id]!==false).length;
- $('#say').innerHTML=!saved?(mode?'The same save, except that Flodesk shows her every place first.':`Every place says $${OLD} now.`):mode?`<b>${n} of 8 now say $${price}.</b> ${honour?`People holding the December newsletter still get $${OLD}, because Mira was asked.`:`The December newsletter still says $${OLD}, and Mira knows it.`}`:`<b>2 of 8 changed.</b> Five that are still in use say $${OLD}, and so does the email she’s already sent. Your help pages don’t mention a warning.`};
+ const n=P.filter(o=>o.id!='h'&&takes(o.id)).length,left=7-n;
+ $('#say').innerHTML=!saved?(mode?'The same save, except that Flodesk shows her the places first. Linked prices follow. Typed ones wait for her.':`Every place says $${OLD} now.`):mode?`<b>${n} of 8 now say $${price}.</b> ${left?`${left} ${left>1?'stay':'stays'} at $${OLD}, flagged, until Mira says it’s out of date. `:''}${honour?`December readers still get $${OLD}.`:`The December newsletter still says $${OLD}, and Mira knows it.`}`:`<b>In this example, 2 of 8 changed.</b> Five that are still in use say $${OLD}, and so does the email she’s already sent. I found no warning about that in your help pages.`};
 const openLook=()=>{const L=$('#look');L.hidden=false;$('#act').hidden=true;$('#say').hidden=true;$('.lead').hidden=true;
- L.innerHTML=`<header>$${OLD} appears in 8 places</header>`+P.map(o=>o.id=='h'?`<label class="old"><input type="checkbox" id="k-h" checked><span>Honor $${OLD} for ${phone()?'December readers':'readers of the December newsletter'}</span><i>to Jan 10</i></label>`:`<label><input type="checkbox" id="k-${o.id}" ${o.id=='a'?'checked disabled':'checked'}><span>${o.b}</span><i>$${OLD} to $${price}</i></label>`).join('')+`<button class="go" id="ok">Save in 7 places</button>`;
- const cnt=()=>{P.forEach(o=>{const v=$('#k-'+o.id).checked;o.id=='h'?honour=v:keep[o.id]=v});const n=P.filter(o=>o.id!='h'&&keep[o.id]).length;$('#ok').textContent=`Save in ${n} place${n>1?'s':''}`};
- L.onchange=cnt;cnt();$('#ok').onclick=()=>{L.hidden=true;$('#act').hidden=false;$('#say').hidden=false;$('.lead').hidden=false;saved=true;draw();$('#save').focus({preventScroll:true});show()}};
+ const row=(o,on,lock)=>`<label><input type="checkbox" id="k-${o.id}" ${on?'checked':''} ${lock?'disabled':''}><span>${o.b}</span><i></i></label>`;
+ L.innerHTML=`<header id="lookh" tabindex="-1">$${OLD} appears in 8 places</header><p class="grp">Linked to the product, so they follow</p>`+P.slice(0,2).map(o=>row(o,1,o.id=='a')).join('')+`<p class="grp flagged">Probably typed by hand. Tick the ones that are out of date</p>`+P.slice(2,7).map(o=>row(o,0)).join('')+`<p class="grp">Already sent, can’t change</p><label class="old"><input type="checkbox" id="k-h" checked><span>Honor $${OLD} for ${phone()?'December readers':'readers of the December newsletter'}</span><i>to Jan 10</i></label><button class="go" id="ok"></button>`;
+ const cnt=()=>{P.forEach(o=>{const c=$('#k-'+o.id),v=c.checked;if(o.id=='h'){honour=v;return}keep[o.id]=v;c.parentNode.querySelector('i').textContent=v?`$${OLD} to $${price}`:`stays $${OLD}`});const n=P.filter(o=>o.id!='h'&&takes(o.id)).length;$('#ok').textContent=`Save in ${n} place${n>1?'s':''}`+(n<7?`, flag ${7-n}`:'')};
+ L.onchange=cnt;cnt();$('#lookh').focus({preventScroll:true});$('#ok').onclick=()=>{L.hidden=true;$('#act').hidden=false;$('#say').hidden=false;$('.lead').hidden=false;saved=true;draw();$('#save').focus({preventScroll:true});show()}};
 const show=()=>{if(phone()){const r=$('#mode').getBoundingClientRect();scrollTo({top:scrollY+r.top-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 const reset=()=>{saved=false;keep={};honour=true;$('#look').hidden=true;$('#act').hidden=false;$('#say').hidden=false;$('.lead').hidden=false};
 $('#save').onclick=()=>{if(saved){reset();draw()}else if(mode)openLook();else{saved=true;draw();show()}};
@@ -390,7 +412,7 @@ $('#ans').innerHTML=[
  [6,0,'A price in an email','Never follows, in either direction. She types it by hand.','5280961','Connecting Checkout to emails'],
  [3,0,'An email inside a live workflow','Can’t be edited until she pauses the workflow. She makes the change, then publishes it again.','4404929','Workflow Emails 101'],
  [4,0,'A saved favorite block','Can’t be edited. She adds it to an email, changes it there and saves a second favorite.','4573825','Email favorites']
-].map(r=>`<li><canvas class="sw" width="120" height="120" data-k="${r[0]}" data-f="${r[1]}"></canvas><h3>${r[2]}</h3><p>${r[3]} <a class="src" href="https://help.flodesk.com/en/articles/${r[4]}">${r[5]}</a></p></li>`).join('');
+].map(r=>`<li><canvas class="sw" aria-hidden="true" width="120" height="120" data-k="${r[0]}" data-f="${r[1]}"></canvas><h3>${r[2]}</h3><p>${r[3]} <a class="src" href="https://help.flodesk.com/en/articles/${r[4]}">${r[5]}</a></p></li>`).join('');
 $$('.sw').forEach(c=>{const k=+c.dataset.k,f=+c.dataset.f;raw(c,k);if(f){const t=document.createElement('canvas');t.width=t.height=120;paint(t,k);c.getContext('2d').drawImage(t,0,120*(1-f),120,120*f,0,120*(1-f),120,120*f)}});
 
 /* old and new plan prices */
@@ -398,7 +420,7 @@ $('#bars').innerHTML=[['1,000',54],['5,000',107],['25,000',257],['50,000',527]].
 
 /* model */
 const S={price:{pw:24,live:21,eff:.6,pm:12,lau:25000,t:'24 team weeks. Faster to build, and I expect it to matter to fewer owners because a wrong date or a dead link stays wrong.'},
- facts:{pw:36,live:21,eff:1,pm:12,lau:25000,t:'36 team weeks, about three people for twelve weeks. This is what I’d fund.'},
+ facts:{pw:36,live:21,eff:1,pm:12,lau:25000,t:'36 team weeks, about three people for twelve weeks. This is the version I’d test first.'},
  all:{pw:90,live:17,eff:1.4,pm:28,lau:40000,t:'90 team weeks for shared blocks of every kind, live after seven months. It helps more owners and arrives late.'}};
 const K={bad:.4,base:1,good:2},I={week:3500,margin:80,leave:2,split:50};let sc='facts',sk='base',n=24;
 const run=(o={})=>{const s=S[o.sc||sc],i={...I,...o},N=(o.n??n)*s.eff*K[o.sk||sk],val=N*(i.split/100*79+(1-i.split/100)*41),build=s.pw*i.week*(o.bx||1),extra=s.pm*i.week+s.lau,months=24-s.live;
@@ -417,7 +439,7 @@ const calc=()=>{const r=run(),be=even('B'),ba=even('A'),pb=back(r.a),pf=back(r.b
  const k3=v=>usd(Math.round(v/1000)*1000);$('#r1').textContent=k3(r.A);$('#r2').textContent=k3(r.B);
  $('#r1t').innerHTML=`after two years, counting the build and its upkeep. Solid line. ${pb?`Paid back in month ${pb}.`:'Not paid back.'}`;
  $('#r2t').innerHTML=`with a product manager, support and launch counted too. Dotted line. ${pf?`Paid back in month ${pf}.`:'Not paid back.'}`;
- $('#nO').textContent=n;$('#nT').textContent=be===null||be>60?'On full cost this doesn’t break even inside the slider.':`${sk=='base'?'':sk=='bad'?'If only 40% of them turn up, full':'If twice as many turn up, full'}${sk=='base'?'Full':''} cost breaks even at ${be}. That’s about 1 in ${(Math.round(1e5/be/100)*100).toLocaleString('en-US')} of the 100,000 members you report.`;
+ $('#nO').textContent=n;$('#n').setAttribute('aria-valuetext',n+' members a month, assumed');$('#nT').textContent=be===null||be>60?'On full cost this doesn’t break even inside the slider.':`${sk=='base'?'':sk=='bad'?'If only 40% of them turn up, full':'If twice as many turn up, full'}${sk=='base'?'Full':''} cost breaks even at ${be}. That’s about 1 in ${(Math.round(1e5/be/100)*100).toLocaleString('en-US')} of the 100,000 members you report.`;
  $('#scopeT').textContent=S[sc].t;
  $$('#scope button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==sc));$$('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==sk));
  const avg=r.paid/r.live;
@@ -428,7 +450,7 @@ const calc=()=>{const r=run(),be=even('B'),ba=even('A'),pb=back(r.a),pf=back(r.b
   [`Build: ${S[sc].pw} team weeks at ${usd(I.week)}`,usd(-r.build)],['Upkeep at 10% of the build a year',usd(-r.up)],['Left over, build only',usd(r.A)],
   [`Product manager for ${S[sc].pm} weeks, plus ${usd(S[sc].lau)} for support, help pages and launch`,usd(-r.extra)],['Left over, full cost',usd(r.B)]].map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('');
  $('#sens').innerHTML=[['As set above',{}],['Half as many members stay or upgrade',{n:n/2}],['The build takes twice the time',{bx:2}],['Members leave twice as fast',{leave:I.leave*2}],['Margin is 70%',{margin:70}],['All of them are upgrades and nobody is kept',{split:0}]].map(x=>{const q=run(x[1]);return`<li><span>${x[0]}</span><b>${usd(q.A)} build only, ${usd(q.B)} full</b></li>`}).join('');
- $('#noth').textContent=`On these inputs, waiting two years gives up about ${usd(Math.round(r.val*r.paid/1000)*1000)} of revenue. That’s small beside the $36 million or more a year you reported in January 2026, so the price problem alone doesn’t make this urgent.`;
+ $('#noth').textContent=`On these inputs, waiting two years gives up about ${usd(Math.round(r.val*r.paid/1000)*1000)} of revenue. That’s small beside the $36 million or more a year you reported in January 2026, so on these inputs the price problem alone doesn’t make this urgent.`;
  chart()};
 $('#inputs').innerHTML=[['week','Cost of one team week, $. Your posting offers $150,000 to $200,000 for this role. I assumed less across Da Nang and Barcelona.',500,15000],['margin','Margin after hosting, sending and support, %',10,100],['leave','Members who leave each month, %',0,20],['split','Share who are kept on Everything, %. The rest upgrade.',0,100]].map(x=>`<label for="i-${x[0]}"><span>${x[1]}</span><input id="i-${x[0]}" type="number" inputmode="decimal" min="${x[2]}" max="${x[3]}" value="${I[x[0]]}"></label>`).join('');
 $$('#inputs input').forEach(e=>e.oninput=()=>{const v=parseFloat(e.value);if(!isNaN(v)){I[e.id.slice(2)]=Math.min(+e.max,Math.max(+e.min,v));calc()}});

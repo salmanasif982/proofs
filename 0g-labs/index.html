@@ -20,7 +20,9 @@ a{color:inherit;text-underline-offset:3px}
 b{font-weight:700}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #1689a0;outline-offset:3px}
+:focus-visible{outline:3px solid #0b5f6c;outline-offset:3px}
+#night>.by:focus-visible,#rcpt :focus-visible,#proof :focus-visible,#mean :focus-visible,.dock>:focus-visible{outline-color:var(--sun)}#odds :focus-visible{outline-color:var(--ink)}
+#cut:focus-visible{outline-color:var(--ink);border-radius:12px}
 #time{white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}#time i{font-style:normal;font-variant-numeric:normal}
 .band{padding-block:clamp(56px,7.5vw,112px);padding-inline:max(5vw,18px)}
 .in{max-width:1200px;margin-inline:auto}
@@ -32,8 +34,9 @@ button{cursor:pointer}
 #sky,#sky canvas{position:absolute;inset:0}
 .top{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;padding:clamp(20px,3vw,40px) max(5vw,18px) 0;width:100%}
 .by{position:absolute;right:max(5vw,18px);top:14px;font-size:14px;z-index:3;text-decoration:none;opacity:.9}
-.top h1{max-width:15.5ch;margin-top:20px}
-.top p{max-width:47ch;margin-top:14px;font-size:clamp(16px,1.3vw,18.5px);line-height:1.45}
+.top h1{max-width:15.5ch;margin-top:14px}
+.top .lab{display:inline-block;font-size:14px;font-weight:650;line-height:1.3;margin:0;padding:5px 12px;border-radius:99px;background:var(--sun);color:var(--ink)}
+.top p{max-width:50ch;margin-top:14px;font-size:clamp(16px,1.3vw,18.5px);line-height:1.45}
 .clock{align-self:end;text-align:right;margin-top:38px}
 .clock b{display:block;font-size:clamp(46px,7.6vw,104px);line-height:.9;letter-spacing:-.045em;font-weight:650}
 .clock span{display:block;font-size:16px;margin-top:10px;min-height:3em;max-width:24ch;margin-left:auto;line-height:1.35}
@@ -116,7 +119,10 @@ svg text{font-family:inherit}
 .bar b{white-space:nowrap}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 
-.mine{margin-top:34px;max-width:70ch;padding-left:22px;border-left:5px solid var(--sun);font-size:18px}
+#proof{background:#123840;color:#fff}
+.pf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:36px}
+.pf div{border-top:4px solid var(--sun);padding-top:14px}.pf p{margin-top:8px;color:#d6e6e8;font-size:16.5px}
+.pfl{margin-top:28px;display:flex;flex-wrap:wrap;gap:4px 28px}.pfl a{font-weight:700;color:var(--sun);min-height:44px;display:inline-flex;align-items:center}
 /* receipt */
 #rcpt{background:#0c5560;color:#fff}
 .rc{margin-top:38px;max-width:1080px}
@@ -199,10 +205,11 @@ details[open] summary::before{content:"\2212"}
 #dawn svg{position:absolute;inset:0;width:100%;height:100%}
 footer{background:#123840;color:#cfe0e2;font-size:14.5px;padding-block:34px 40px}
 footer b{color:#fff}
+@media(min-width:861px) and (max-width:1080px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
  .top{grid-template-columns:minmax(0,1fr);padding-top:44px;gap:0}
- .top h1{margin-top:0;font-size:clamp(31px,8.6vw,46px)}
- .top p{margin-top:10px;font-size:16px;line-height:1.4}
+ .top h1{margin-top:10px;font-size:clamp(31px,8.6vw,46px)}
+ .top p{margin-top:10px;font-size:16px;line-height:1.4}.top .lab{margin:0;font-size:13.5px}
  .clock{display:flex;align-items:center;gap:14px;text-align:left;margin-top:12px}
  .clock b{font-size:44px}.clock span{margin:0;font-size:15px;min-height:2.7em;display:flex;align-items:center;max-width:none}
  #street{min-height:178px;flex:none;height:178px}
@@ -213,6 +220,7 @@ footer b{color:#fff}
  .modes small{display:none}
  .modes .tag{font-size:12.5px;padding:2px 7px;margin-top:auto}
  #say{min-height:0;font-size:16px}
+ .pf{grid-template-columns:minmax(0,1fr);gap:22px}
  .two,.card,#end .in{grid-template-columns:minmax(0,1fr)}
  .means,.slips,.stop,.spec,.dec,.kn,.tr{grid-template-columns:minmax(0,1fr)}
  .dec>div:first-child{grid-row:auto;grid-column:auto}
@@ -229,23 +237,25 @@ footer b{color:#fff}
 </style>
 </head>
 <body>
+<main>
 <section id="night" aria-label="Interactive scene">
   <div id="sky" aria-hidden="true"></div>
   <a class="by" href="https://salmanasif.me">Salman Asif · salmanasif.me</a>
   <div class="top">
     <div>
+      <p class="lab">A simulation with sample data, not 0G’s code</p>
       <h1>Your agent pays nine suppliers tonight. Cut the power.</h1>
-      <p>Since AgentDNA 0.6.1, an agent that crashes picks its task back up. A payment is the one step it can’t settle by resuming. Pull the plug and see why.</p>
+      <p>AgentDNA 0.6.1, released to the Galileo testnet first, lets a crashed agent pick its task back up. A resumed task can’t assume a payment failed just because its answer was lost. Pull the plug and see why.</p>
     </div>
     <div class="clock"><b class="num" id="time">01:54</b><span id="doing" aria-live="polite"></span></div>
   </div>
-  <div id="street" role="img" aria-label="A street of nine supplier shops at night. A shop lights up when it has been paid."></div>
+  <div id="street" role="img" aria-label="Simulated street of nine supplier shops at night. A shop lights up when it has been paid. The result is written out below."></div>
   <div class="dock">
     <div class="panel">
       <div class="modes" id="modes" role="group" aria-label="What the agent does with a payment">
         <button type="button" data-m="ask" aria-pressed="false"><span><b>You approve each</b><small>Browser hand-off, as in 0.6.0</small></span><span class="tag"></span></button>
-        <button type="button" data-m="resume" aria-pressed="true"><span><b>Pay, then resume</b><small>Resume alone, applied to money</small></span><span class="tag"></span></button>
-        <button type="button" data-m="receipt" aria-pressed="false"><span><b>Receipt first</b><small>What I’d ship next</small></span><span class="tag"></span></button>
+        <button type="button" data-m="resume" aria-pressed="true"><span><b>Pay, then resume</b><small>What if resume ran payments?</small></span><span class="tag"></span></button>
+        <button type="button" data-m="receipt" aria-pressed="false"><span><b>Receipt first</b><small>What I’d propose</small></span><span class="tag"></span></button>
       </div>
       <div class="scrub">
         <label for="cut"><span>Drag to choose the moment</span><span id="where"></span></label>
@@ -267,29 +277,29 @@ footer b{color:#fff}
 
 <section class="band" id="odds"><div class="in two">
   <div>
-    <h2>A rare failure, repeated 180 times a month, stops being rare</h2>
-    <p class="lead">Finance teams already get this wrong. At the median company about 15 payments in 1,000 go out twice or in error (<a href="https://www.corpay.com/resources/blog/duplicate-payment">APQC 2024, quoted by Corpay</a>). An agent that slips once in 1,000 is far better than that, and it still can’t be left alone.</p>
+    <p class="kick" style="color:var(--ink)">Simulation with example inputs</p><h2>A rare failure, repeated 180 times a month, stops being rare</h2>
+    <p class="lead">Say one payment in 1,000 loses its answer. An agent that makes 180 payments a month then has about a 1 in 6 chance of meeting it. Both numbers are examples, so set the sliders to your own.</p>
     <label class="sl"><span>Payments with a lost answer <b class="num" id="od">1 in 1,000</b></span><input id="d" type="range" min="1" max="50" value="10"></label>
     <label class="sl" style="margin-top:6px"><span>Payments per agent, per month <b class="num" id="on">180</b></span><input id="n" type="range" min="20" max="400" step="10" value="180"></label>
     <p class="big" id="oddsay" aria-live="polite"></p>
   </div>
   <div>
     <div class="seg" id="oseg" role="group" aria-label="Design"><button type="button" data-o="0" aria-pressed="true">Resume alone</button><button type="button" data-o="1" aria-pressed="false">Receipt first</button></div>
-    <div class="block" style="margin-top:18px"><div id="win" role="img" aria-label="One hundred windows, one per agent"></div><div class="door"></div></div>
-    <p class="assume" style="color:var(--ink);margin-top:12px">100 agents, one month, if the provider doesn’t catch repeats. Both rates are my estimates. With a receipt, I assume the provider can confirm 9 of 10 lost answers and the last one waits for you.</p>
+    <div class="block" style="margin-top:18px"><div id="win" role="img" aria-label="One hundred windows, one per agent. The sentence beside them gives the count."></div><div class="door"></div></div>
+    <p class="assume" style="color:var(--ink);margin-top:12px">100 imagined agents over one month, if the provider doesn’t catch repeats. The rates are example inputs, not 0G’s failure rate. With a receipt, the model assumes the provider can confirm 9 of 10 lost answers and the last one is held for you.</p>
   </div>
 </div></section>
 
 <section class="band" id="rcpt"><div class="in">
-  <h2>What I’d ship: a receipt the agent writes before the money moves</h2>
-  <p class="lead">Engineers will say a payment provider already refuses repeats. Some do, for a while, if you kept the number. Each line below is there because of a gap I found in the documents.</p>
+  <h2>What I’d propose: a receipt the agent writes before the money moves</h2>
+  <p class="lead">I’d preserve the payment ID, reconcile with the provider and hold unresolved payments for review. Some providers refuse repeats for a while, if you kept the number. Each line below covers a gap I found in the documents.</p>
   <div class="rc" role="table" aria-label="A sample receipt with the reason for each line">
-    <div class="rl rtop" role="row"><p role="cell"><b>Receipt</b><span>Coffee, night run</span></p><p role="cell" class="wk">Why the line is there</p></div>
+    <div class="rl rtop" role="row"><p role="columnheader"><b>Receipt</b><span>Coffee, night run</span></p><p role="columnheader" class="wk">Why the line is there</p></div>
     <div class="rl" role="row"><p role="cell"><span>Number, saved 01:50:12</span><b>PAY-7F31-COFFEE</b></p><p role="cell">Made once, and saved before anything is sent. Stripe tells developers the same: if your software restarts, keep the key and use it on every attempt. <a href="https://docs.stripe.com/error-low-level">Stripe docs, 31 Dec 2026</a></p></div>
     <div class="rl" role="row"><p role="cell"><span>To</span><b>Coffee, invoice 2291, $1,320.00</b></p><p role="cell">The same number with a different amount has to be refused, so an agent that rethinks its plan can’t reuse an old receipt.</p></div>
     <div class="rl" role="row"><p role="cell"><span>Sending, 01:50:14</span><b class="q">No answer yet</b></p><p role="cell">To an agent waking up, this step looks unfinished whether the money left or not. It’s the line resume can’t see.</p></div>
-    <div class="rl" role="row"><p role="cell"><span>Safe to repeat until</span><b>01:50 the next day</b></p><p role="cell">Protection runs out. Stripe keeps a key for at least 24 hours. In x402 the identifier is optional, each seller chooses, and a repeat after it expires is charged as a new payment. <a href="https://docs.x402.org/extensions/payment-identifier">x402 docs, 1 Jan 2027</a></p></div>
-    <div class="rl" role="row"><p role="cell"><span>Asked the provider, 01:56:03</span><b class="k">Paid, their ref 88120</b></p><p role="cell">Only the provider’s record settles it. “No record yet” isn’t a no until the window above has passed.</p></div>
+    <div class="rl" role="row"><p role="cell"><span>Safe to repeat until</span><b>01:50 the next day</b></p><p role="cell">How long a repeat is safe depends on the provider and the API. Stripe’s API v1 keeps a key for at least 24 hours, and its API v2 works to 30 days. In x402 the identifier is optional, each seller chooses, and a repeat after it expires is charged as a new payment. <a href="https://docs.x402.org/extensions/payment-identifier">x402 docs, 1 Jan 2027</a></p></div>
+    <div class="rl" role="row"><p role="cell"><span>Asked the provider, 01:56:03</span><b class="k">Paid, their ref 88120</b></p><p role="cell">Only the provider’s record settles it. If that window closes with no answer, Stripe says to stop retrying and reconcile, so the payment waits for a person.</p></div>
     <div class="rl rend" role="row"><p role="cell"><span>Signed by</span><b>Agent 214</b></p><p role="cell">The finance lead can check the night’s work without asking you or trusting the agent’s memory.</p></div>
   </div>
   <div class="spec">
@@ -297,9 +307,9 @@ footer b{color:#fff}
     <table><thead><tr><th>The receipt says</th><th>The agent</th></tr></thead><tbody>
       <tr><td>Written, never sent</td><td>Sends it, with the same number</td></tr>
       <tr><td>Sending, no answer</td><td>Asks the provider first. Repeats only with the same number and only inside the window</td></tr>
-      <tr><td>The provider can’t say</td><td>Holds this one for a person and pays the other eight</td></tr>
+      <tr><td>The provider can’t say</td><td>Holds this one for review and pays the other eight</td></tr>
       <tr><td>Answered</td><td>Never pays it again</td></tr></tbody></table>
-    <p class="pass"><b>It passes when</b> 1,000 cuts at random moments end with one payment per invoice in the provider’s own record.</p></div>
+    <p class="pass"><b>Proposed test:</b> 1,000 cuts at random moments, each checked against the provider’s own record. One duplicate we can’t explain fails it.</p></div>
     <div class="note"><h3>Your memory plugin already shows the pattern</h3><p><a href="https://github.com/0gfoundation/0gm-memory/issues/18">Issue 18 on 0gm-memory</a>, opened 13 December and open on the 31st with a fix proposed: after a Hermes session resumes, replayed turns are saved twice. In memory that’s a duplicated note. In a payment module the same replay is a duplicated payment.</p>
     <p>I wrote on 2 December that changing the order status in your own database can’t establish that a payment went through. An agent’s memory is that database.</p></div>
   </div>
@@ -311,28 +321,38 @@ footer b{color:#fff}
   <div class="seg" style="background:#dfe9e9" id="rseg" role="group" aria-label="Rank by"><button type="button" data-r="0" aria-pressed="true">How often</button><button type="button" data-r="1" aria-pressed="false">What it costs</button></div></div>
   <div class="rows" id="rows"></div>
   <p class="assume" id="rnote"></p>
-  <p class="mine">I’ve set this line before. On a 340B claims platform for one of the five largest US pharmacy benefit managers, I designed the AI layer that catches claim errors and resubmits rejected claims. Clear-cut errors were the agent’s to handle. Anything ambiguous or high-consequence came back to a person with a recommendation. The measure was rebates recovered, not accuracy.</p>
+</div></section>
+
+<section class="band" id="proof"><div class="in">
+  <h2>I’ve drawn this line before, with claims in place of payments</h2>
+  <div class="pf">
+    <div><h3>What I owned</h3><p>Product and the business unit for a 340B claims platform for one of the five largest US pharmacy benefit managers, while the team grew from 6 to 8 people to more than 25.</p></div>
+    <div><h3>What I decided</h3><p>Checks a rule can verify stayed in rules. The AI agent took the errors that need interpretation. Anything ambiguous or high-consequence went to a person with a recommendation.</p></div>
+    <div><h3>What was built</h3><p>The AI-driven workflow for resubmitting failed claims, inside the platform. We defined success as rebates recovered, not model accuracy.</p></div>
+    <div><h3>What launched</h3><p>On a second 340B platform, I cut the first release to one rebate from end to end. It launched and won its first customers in both segments we aimed at.</p></div>
+  </div>
+  <p class="pfl"><a href="https://salmanasif.me/work/scaling-a-340b-claims-platform-for-a-pbm/">Case study: scaling the claims platform</a> <a href="https://salmanasif.me/work/building-a-340b-claims-and-rebate-platform/">Case study: launching the rebate platform</a></p>
 </div></section>
 
 <section class="band" id="money"><div class="in">
   <div class="dec">
-    <div><p class="kick">The decision I’d put to you</p><h2>Let agents pay without a person, through receipts, up to $2,500 a payment, starting with ten teams</h2></div>
+    <div><p class="kick">The decision I’d put to you</p><h2>Pilot payments without a person, through receipts, behind gates your team sets</h2><p class="lead">As opening numbers to approve or change, I’d propose ten teams and a $2,500 limit per payment. Legal, finance and the payment provider each sign off before the first real bill.</p></div>
     <div><h3>What waiting costs</h3><p><b class="num" id="hrs"></b> of pressing Done a month for each agent’s owner, at two minutes a payment. The night above ends at 09:48 and not 03:52. And payment modules are in the job you’re filling, so somebody will lift the limit. What’s open is whether receipts come with it.</p></div>
-    <div><h3>When keeping the person is right</h3><p>It costs nothing to build and nobody is paid twice. For a $50,000 invoice I’d keep it for good. I’d also keep it if fewer than <b class="num" id="g0"></b> new agents a month would ever pay a bill, because below that this doesn’t pay back in two years with every cost counted.</p></div>
+    <div><h3>When keeping the person is right</h3><p>It costs nothing to build, and a person sees every payment before it goes. For a $50,000 invoice I’d keep it for good. I’d also keep it if fewer than <b class="num" id="g0"></b> new agents a month would ever pay a bill, because below that this scenario doesn’t pay back in two years with every cost counted.</p></div>
   </div>
   <div class="card">
     <div>
-      <h3>Margin gained, less everything spent, over two years</h3>
-      <svg id="chart" role="img" aria-label="Running total over 24 months on two cost views"></svg>
+      <h3>A scenario: margin gained, less everything spent, over two years</h3>
+      <p class="assume" style="margin-top:6px">It compares receipts with a hypothetical payment module that leans on resume alone. Today a person presses Done instead, and sizing the gain over that takes your count of runs that reach a payment.</p>
+      <svg id="chart" role="slider" tabindex="0" aria-label="Running total by month. Use the left and right arrow keys to read each month." aria-valuemin="1" aria-valuemax="24" aria-valuenow="12"></svg>
       <p id="tip"></p>
       <div class="pl num"><div><b id="p1"></b>after year one, build cost only</div><div><b id="p2"></b>after year one, fully loaded</div><div><b id="p3"></b><span id="p3t"></span></div></div>
       <p class="gate" id="gate"></p>
-      <p class="assume" style="margin-top:10px">Both lines compare receipts with a payment module that leans on resume. I can’t size the gain over today’s hand-off, because I found no public count of runs that reach a payment.</p>
     </div>
     <div class="side">
       <div class="seg" id="case" style="background:#dfe9e9" role="group" aria-label="Scenario"><button type="button" data-c="bad" aria-pressed="false">Downside</button><button type="button" data-c="base" aria-pressed="true">Base</button><button type="button" data-c="good" aria-pressed="false">Upside</button></div>
       <label class="sl"><span>New agents given paying work, per month <b class="num" id="oN"></b></span><input id="N" type="range" min="50" max="3000" step="10" value="700"><small id="sN"></small></label>
-      <label class="sl"><span>Owners who switch off after paying twice <b class="num" id="oq"></b></span><input id="q" type="range" min="5" max="90" step="5" value="50"><small>Estimate. The pilot measures it.</small></label>
+      <label class="sl"><span>Owners who switch off after paying twice <b class="num" id="oq"></b></span><input id="q" type="range" min="5" max="90" step="5" value="50"><small>Estimate. A pilot would measure it.</small></label>
       <label class="sl"><span>Most an owner will pay for memory a month <b class="num" id="oL"></b></span><input id="L" type="range" min="20" max="200" step="5" value="60"><small>Estimate. Above this they keep less history.</small></label>
       <div style="margin-top:18px"><p style="font-size:16px;margin-bottom:8px">Memory price, per million tokens every 30 days</p>
       <div class="seg" id="pseg" style="background:#dfe9e9" role="group" aria-label="Price"><button type="button" data-p="3" aria-pressed="true">$3 list</button><button type="button" data-p="1.2" aria-pressed="false">$1.20 offer</button></div>
@@ -359,30 +379,30 @@ footer b{color:#fff}
     <p class="mbig">A receipt gives “verifiable” a customer who has never bought a token: the finance lead who has to sign off before an agent pays anyone.</p>
     <div><p>Anyone can host your open weights. An agent’s history and its receipts are harder to move. In the last week of December the three most used models on your network came from other labs and carried 77% of the tokens, and 0GM-2.0 wasn’t among the ten listed (<a href="https://pc.0g.ai/stats">0G stats, 31 Dec 2026</a>).</p><p>If every harness agent keeps its history and receipts in your memory model, that model has a reason to be on the list.</p></div>
   </div>
-  <h2 style="margin-top:clamp(56px,7vw,100px)">My first 90 days, and what you’d hold at the end of each month</h2>
+  <h2 style="margin-top:clamp(56px,7vw,100px)">A first 90 days I’d propose, and what you’d hold at the end of each month</h2>
   <div class="slips">
-    <div class="paper"><h3><b>Days 1 to 30</b> <span>$60,000 of the build</span></h3><ul><li>Pull every harness run that acted outside the sandbox and never recorded an answer.</li><li>Price each failure with the owners it hit.</li><li>Agree the restart rules with engineering before anyone builds.</li><li>Extend your random-fault container test to payments.</li></ul><p><span>You hold</span>A priced failure list, the restart rules on one page, and our real number for “1 in 1,000”. If it’s too small to matter, stop here.</p></div>
-    <div class="paper"><h3><b>Days 31 to 60</b></h3><ul><li>Payment module writes the receipt, with adapters for two providers.</li><li>Ten teams pay real bills through it. The limit is $2,500, and 0G makes good any duplicate.</li></ul><p><span>You hold</span>A log of 1,000 forced cuts, checked against the provider’s own record.</p></div>
-    <div class="paper"><h3><b>Days 61 to 90</b></h3><ul><li>Publish the power-cut test, and take it in public before anyone else does.</li><li>Move browser and message actions onto the same receipts.</li><li>Compare how many paying agents stay, with receipts and without.</li></ul><p><span>You hold</span>A two-page recommendation with the measured numbers in this model.</p></div>
+    <div class="paper"><h3><b>Days 1 to 30</b> <span>$60,000 of the build</span></h3><ul><li>Pull every harness run that acted outside the sandbox and never recorded an answer.</li><li>Price each failure with the owners it hit.</li><li>Agree the restart rules with engineering before anyone builds.</li><li>Extend your random-fault container test to payments.</li></ul><p><span>You hold</span>A priced failure list, the restart rules on one page, and your real number in place of “1 in 1,000”. If it’s too small to matter, stop here.</p></div>
+    <div class="paper"><h3><b>Days 31 to 60</b></h3><ul><li>Payment module writes the receipt, with adapters for two providers.</li><li>Gate: legal, finance and both providers approve the pilot group, the limit, and who covers a duplicate.</li><li>Once approved, the pilot group pays its first real bills.</li></ul><p><span>You hold</span>A log of 1,000 forced cuts, checked against the provider’s own record. It’s test evidence for the next gate.</p></div>
+    <div class="paper"><h3><b>Days 61 to 90</b></h3><ul><li>If you agree, publish the power-cut test and its results.</li><li>Move browser and message actions onto the same receipts.</li><li>Compare how many paying agents stay, with receipts and without.</li></ul><p><span>You hold</span>A two-page recommendation with the measured numbers in this model.</p></div>
   </div>
   <div class="stop">
-    <h3>The call on day 90<br><span>3 May 2027, if I start on 1 February</span></h3>
-    <p style="--k:#5fd0cf"><b>Scale</b>Nothing paid twice, and <span id="g1"></span> or more new agents a month are taking paying work.</p>
-    <p style="--k:var(--sun)"><b>Fix</b>Nothing paid twice, but more than 1 payment in 100 waits for a person.</p>
+    <h3>Proposed gates for day 90<br><span>3 May 2027, if I start on 1 February</span></h3>
+    <p style="--k:#5fd0cf"><b>Scale</b>No duplicate in the provider’s record, and <span id="g1"></span> or more new agents a month are taking paying work.</p>
+    <p style="--k:var(--sun)"><b>Fix</b>No duplicate in the provider’s record, but more than 1 payment in 100 waits for a person.</p>
     <p style="--k:#ff7d57"><b>Stop</b>One duplicate we can’t explain. Payments go back to a person that day.</p>
   </div>
 </div></section>
 
 <section class="band" id="know"><div class="in">
-  <h2>What I read, what I guessed, and what I couldn’t find</h2>
+  <h2>What I read, what I assumed, and what I couldn’t find</h2>
   <div class="kn"><h3>Read</h3><ul>
-    <li>An agent goes on where it stopped after a crash. <a href="https://github.com/0gfoundation/0g-agentic-id/releases/tag/v0.6.1">AgentDNA 0.6.1</a>, 9 Dec 2026</li>
+    <li>An agent goes on where it stopped after a crash. <a href="https://github.com/0gfoundation/0g-agentic-id/releases/tag/v0.6.1">AgentDNA 0.6.1</a>, 9 Dec 2026. It went to the Galileo testnet first, while mainnet ran 0.6.0.</li>
     <li>For a payment, the agent hands over its browser and waits for Done. <a href="https://github.com/0gfoundation/0g-agentic-id/blob/main/CHANGELOG.md">Changelog, 0.6.0</a></li>
     <li>You test containers with 1,150 random lives full of faults. <a href="https://github.com/0gfoundation/0g-agentic-id/pull/323">Pull request 323</a>, 31 Dec 2026</li>
     <li>66.2K accounts to date, 17 of them new on the day I looked. <a href="https://pc.0g.ai/stats">0G stats</a>, 31 Dec 2026</li>
     <li>Memory is $3 per million tokens and charged again every 30 days. <a href="https://0g.ai/blog/0gm-2-0-120m-token-memory">Launch post</a>, 4 Dec 2026</li>
     <li>The job covers evals and payment modules. <a href="https://jobs.ashbyhq.com/0g/b33ff8c8-b048-44c6-a1ec-4d0f55cbae51">Product Manager, Agent Platform</a>, 31 Dec 2026</li></ul></div>
-  <div class="kn"><h3>Guessed</h3><p>How often an answer is lost, how many owners leave after a duplicate, how many agents will be given bills to pay, what owners will spend on memory, and every cost. The night, the suppliers and the 200 failed runs are sample data.</p></div>
+  <div class="kn"><h3>Assumed</h3><p>How often an answer is lost, how many owners leave after a duplicate, how many agents will be given bills to pay, what owners will spend on memory, and every cost. The night, the suppliers and the 200 failed runs are sample data.</p></div>
   <div class="kn"><h3>Couldn’t find</h3><p>How many harness runs reach a payment, how many agents are paid for today, which providers the payment module will support, and your margin on memory. You could fill all four in one meeting.</p></div>
   <div class="kn"><h3>Left out</h3><p>Token price, because it shouldn’t decide this. Licensing, because an agent that pays on a customer’s behalf may need a lawyer’s answer in each market before the limit goes above the pilot’s.</p></div>
 </div></section>
@@ -392,6 +412,7 @@ footer b{color:#fff}
   <div><p>I’ve led product where a wrong claim costs the customer money, and a claim nobody can explain becomes an audit problem. I’d write this test before the build starts and ask your engineers to try to fail it.</p><p><b>Salman Asif</b>, Toptal top 3% · <a href="https://salmanasif.me">salmanasif.me</a></p></div>
 </div><div id="dawn" aria-hidden="true"></div></section>
 
+</main>
 <footer class="band" style="padding-block:30px 36px"><div class="in"><p><b>An independent concept by Salman Asif. Not affiliated with or endorsed by 0G Labs.</b> The three designs model how payments could behave. They aren’t a test of 0G’s code. Payments are drawn ten minutes long so you can hit one.</p></div></footer>
 <script>{
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -501,7 +522,7 @@ function paint(pl,t,dark){
   if(f){const g=G.geo[f.i],span=f.ask?FLY:f.e-f.s,fell=(x)=>(x-f.s)/FLY,k=clamp(f.cut===undefined?(t-f.s)/Math.max(span,4):t<=f.cut?fell(t):fell(f.cut)+(1-fell(f.cut))*(t-f.cut),0,1),y0=g.ytop-14;c.setAttribute('opacity',1);c.setAttribute('transform',`translate(${g.cx} ${y0+(g.cy-y0)*k})`)}else c.setAttribute('opacity',0);
   const d=paid.findIndex(k=>k>1),db=$('dbl');if(d>=0){const g=G.geo[d];db.setAttribute('opacity',1);db.setAttribute('transform',`translate(${g.cx} ${g.gy-g.gh*(G.W<720?1.05:1.15)})`)}else db.setAttribute('opacity',0);
   $('time').innerHTML=clock(t).replace(':','<i>:</i>');
-  $('doing').textContent=dark?'Power cut. The agent is gone.':tell(pl,t,air[0],paid);
+  const now=dark?'Power cut. The agent is gone.':tell(pl,t,air[0],paid);if($('doing').textContent!==now)$('doing').textContent=now;
 }
 function tell(pl,t,f,paid){
   const who=f&&SHOPS[f.i][0];
@@ -519,18 +540,19 @@ function labels(){
   const ph=plan(mode,cut).hit;
   $('go').textContent='Cut the power at '+clock(cut);$('go').disabled=false;
   $('where').textContent=mode==='ask'?(cut<130?'before the first payment':'waiting for you'):ph>=0?SHOPS[ph][0]+' is being paid':cut<130?'before the first payment':cut>P(8)+FLY?'after the last payment':'between payments';
+  $('cut').setAttribute('aria-valuetext',clock(cut)+', '+$('where').textContent);
   $('rail').innerHTML=mode==='ask'?`<i class="wait" style="left:${(130-5)/3.4}%;right:0"></i>`:SHOPS.map((_,i)=>`<i style="left:calc(22px + (100% - 44px)*${(P(i)-5)/340});width:calc((100% - 44px)*${FLY/340})"></i>`).join('');
   $('zone').textContent=mode==='ask'?'waiting for a person':'a payment is on its way';$('zone').parentNode.classList.toggle('a',mode==='ask');
   $('fin').textContent=mode==='ask'?'':clock(END);
 }
 function blank(){['f1','f2','f3'].forEach(i=>$(i).textContent='–');$('fd').classList.remove('hot');
-  $('say').textContent=mode==='ask'?'The agent hands you the browser for every payment and waits until you press Done.':mode==='resume'?'The agent pays on its own. After a crash it goes back to the last unfinished step.':'The agent writes a receipt before the money moves. After a crash it reads the receipts first.'}
+  $('say').textContent=mode==='ask'?'The agent hands you the browser for every payment and waits until you press Done.':mode==='resume'?'The agent pays on its own. After a crash it goes back to the last unfinished step.':'The agent saves a payment ID before the money moves. After a crash it checks with the provider, and holds what it can’t settle.'}
 function verdict(pl){
   const h=pl.hit,s=h>=0?SHOPS[h]:null;
   $('f1').textContent=clock(pl.end);$('f2').textContent=pl.twice;$('f3').textContent=pl.need;$('fd').classList.toggle('hot',pl.twice>0);
   $('say').innerHTML=mode==='ask'?`Nothing went wrong, and almost nothing happened. The agent stopped at 00:10, waited until you got up at 07:00, then needed you nine times.`
    :mode==='resume'?(s?`<b>${s[0]} got ${usd(s[1])} twice.</b> The money had left, but the answer hadn’t come back. Resume saw an unfinished step and paid again.`:'<b>Lucky cut.</b> No payment was on its way, so resume alone got it right. Drag onto a yellow stretch and try again.')
-   :s?`<b>${s[0]} was paid once.</b> The receipt said “sent, no answer yet”, so the agent asked the provider before touching it. If the provider couldn’t say, this one payment would wait for you and the rest would go on.`:'<b>Every receipt was complete,</b> so the agent went straight to the next supplier. Try a yellow stretch.';
+   :s?`<b>${s[0]} was paid once.</b> The receipt said “sent, no answer yet”, so the agent asked the provider before touching it. If the provider couldn’t say, this one would be held for your review and the rest would go on.`:'<b>Every receipt was complete,</b> so the agent went straight to the next supplier. Try a yellow stretch.';
   const tg=document.querySelector(`[data-m=${mode}] .tag`),v=mode==='ask'?['9 presses','']:pl.twice?['Paid twice','bad']:['Clean','ok'];tg.textContent=v[0];tg.className='tag '+v[1];
 }
 function run(){
@@ -548,7 +570,7 @@ $('cut').addEventListener('input',e=>{playing++;cut=+e.target.value;document.que
 $('go').addEventListener('click',run);
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ran=[...document.querySelectorAll('.modes .tag')].some(t=>t.textContent);mode=b.dataset.m;press($('modes'),b);playing++;labels();blank();if(ran)run();else preview()});
 let lastW=0;const fit=()=>{const w=$('street').clientWidth,k=w+'x'+$('street').clientHeight;if(k===lastW)return;lastW=k;G=street($('street'),true);street($('dawn'),false);clearSky();playing++;labels();preview();if($('f1').textContent!=='–'){const pl=plan(mode,cut);paint(pl,pl.end,false)}};
-labels();blank();const streetRO=new ResizeObserver(fit);streetRO.observe($('street'));document.fonts?.ready.then(()=>{clearSky();if($('f1').textContent==='–')preview()});
+fit();blank();const streetRO=new ResizeObserver(fit);streetRO.observe($('street'));document.fonts?.ready.then(()=>{if(!G)return;clearSky();if($('f1').textContent==='–')preview()});
 
 /* ---------- odds ---------- */
 let od=0;const S={d:.001,n:180,N:700,q:.5,L:60,p:3,s0:.9,M:4,gm:.7,B:180000,V:60000,R:16000};
@@ -557,8 +579,8 @@ $('win').innerHTML='<i></i>'.repeat(100);
 function odds(){
   const hit=1-(1-S.d)**S.n,held=1-(1-S.d*.1)**S.n,k=Math.round(100*(od?held:hit));
   [...$('win').children].forEach((w,i)=>w.className=order.indexOf(i)<k?(od?'q':'x'):'');
-  $('od').textContent=(S.d*1000).toLocaleString('en-US',{maximumFractionDigits:1})+' in 1,000';$('on').textContent=S.n;
-  $('oddsay').textContent=od?(k?`Nobody is paid twice. ${k} of 100 agents ${k===1?'has':'have'} a payment waiting for a yes or no.`:'Nobody is paid twice, and nothing waits for you.'):`About ${k} of 100 agents pay somebody twice, every month.`;
+  $('od').textContent=(S.d*1000).toLocaleString('en-US',{maximumFractionDigits:1})+' in 1,000';$('on').textContent=S.n;$('d').setAttribute('aria-valuetext',$('od').textContent);
+  $('oddsay').textContent=od?(k?`In this model, ${k} of 100 agents ${k===1?'has':'have'} a payment held for your review, and none repeats one.`:'In this model, nothing is held for you and no agent repeats a payment.'):`In this model, about ${k} of 100 agents pay somebody twice in a month.`;
 }
 $('oseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){od=+b.dataset.o;press($('oseg'),b);odds()}});
 $('d').addEventListener('input',e=>{S.d=e.target.value/1e4;odds();money()});
@@ -588,14 +610,14 @@ function money(){
   const m=model(),c=x=>x.toLocaleString('en-US'),pc=x=>(x*100).toFixed(1)+'%';
   const h=S.n*2/60;$('hrs').textContent=(h<10?+h.toFixed(1):Math.round(h))+' hours';
   $('oN').textContent=c(S.N);$('sN').innerHTML=`Estimate. Kept up for two years that’s ${c(S.N*24)} agents, against <a href="https://pc.0g.ai/stats">66.2K accounts</a> today, 17 of them new on 31 December.`;
-  $('oq').textContent=Math.round(S.q*100)+'%';$('oL').textContent='$'+S.L;
+  $('oq').textContent=Math.round(S.q*100)+'%';$('oL').textContent='$'+S.L;$('q').setAttribute('aria-valuetext',$('oq').textContent);$('L').setAttribute('aria-valuetext',$('oL').textContent);$('N').setAttribute('aria-valuetext',$('oN').textContent);
   $('p1').textContent=kusd(m.prod[11]);$('p2').textContent=kusd(m.full[11]);['p1','p2'].forEach((i,k)=>$(i).parentNode.classList.toggle('neg',(k?m.full:m.prod)[11]<0));
   $('p3').textContent=m.fb?'Month '+m.fb:'Not in 24';$('p3t').textContent=m.fb?'pays back, fully loaded':'months, fully loaded';
   const need=isFinite(m.need)?c(m.need):'any number of';['g0','g1'].forEach(i=>$(i).textContent=need);
   $('gate').textContent=!m.fb?`On these numbers I’d stop after the first $60,000. It needs ${need} agents a month to pay back in two years with every cost counted.`:m.full[11]<0?`With every cost counted, year one ends ${kusd(-m.full[11])} short. That’s why I’d fund the first 30 days and decide again.`:`Every cost is covered inside year one. I’d still fund the first 30 days on their own.`;
   $('hand').innerHTML=[['Agents that pay twice in a month',`1 − (1 − ${(S.d*1000).toFixed(1)}/1,000)^${S.n}`,pc(m.hit)],
    ['Stay from month to month, resume alone',`${Math.round(S.s0*100)}% × (1 − ${pc(m.hit)} × ${Math.round(S.q*100)}%)`,pc(m.sa)],
-   ['Stay from month to month, receipt first','no duplicates, so nobody leaves over one',pc(m.sb)],
+   ['Stay from month to month, receipt first','assumes no duplicates, so nobody leaves over one',pc(m.sb)],
    ['Memory bill in an agent’s month k',`the lower of k × ${S.M}M × $${S.p} and $${S.L}`,`$${+(Math.min(S.M*S.p,S.L)).toFixed(2)} in month 1`],
    ['Extra memory revenue, year one',`${c(S.N)} agents start each month. Bill × the extra share still working, added over all groups`,usd(m.rev1)],
    ['Build cost only, year one',`${usd(m.rev1)} × ${Math.round(S.gm*100)}% margin − ${usd(S.B)} build`,usd(m.prod[11])],
@@ -623,7 +645,8 @@ let CM=null;function chart(m){
   for(let k=1;k<=T;k++)o+=`<rect data-k="${k}" x="${x(k-.5)}" y="0" width="${(W-l-rr)/T}" height="${H}" fill="transparent"/>`;
   c.setAttribute('viewBox',`0 0 ${W} ${H}`);c.innerHTML=o;CM.x=x;tip(12);
 }
-const tip=k=>{$('cur').setAttribute('d',`M${CM.x(k)} 12V262`);$('tip').textContent=`Month ${k}: ${kusd(CM.prod[k-1])} on build cost only, ${kusd(CM.full[k-1])} fully loaded.`};
+let tk=12;const tip=k=>{tk=k;$('cur').setAttribute('d',`M${CM.x(k)} 12V262`);$('tip').textContent=`Month ${k}: ${kusd(CM.prod[k-1])} on build cost only, ${kusd(CM.full[k-1])} fully loaded.`;$('chart').setAttribute('aria-valuenow',k);$('chart').setAttribute('aria-valuetext',$('tip').textContent)};
+$('chart').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key],k=e.key==='Home'?1:e.key==='End'?T:d?clamp(tk+d,1,T):0;if(k){e.preventDefault();tip(k)}});
 ['pointermove','pointerdown'].forEach(x=>$('chart').addEventListener(x,e=>{const k=e.target.dataset.k;if(k)tip(+k)}));
 const chartRO=new ResizeObserver(()=>CM&&chart(CM));chartRO.observe($('chart').parentNode);
 const custom=()=>$('case').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false));
